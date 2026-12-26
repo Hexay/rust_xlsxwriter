@@ -204,6 +204,25 @@ mod datetime_tests {
     }
 
     #[test]
+    fn datetimes_from_str_with_time_zone() {
+        let expected = ExcelDateTime::parse_from_str("2023-01-31T12:30:45.25").unwrap();
+
+        for time_zone in ["Z", "-05:00", "+02:00", "+00:00", "+0000", " +02:00"] {
+            let datetime_string = format!("2023-01-31T12:30:45.25{time_zone}");
+            let datetime = ExcelDateTime::parse_from_str(&datetime_string).unwrap();
+            assert_eq!(
+                expected.to_excel(),
+                datetime.to_excel(),
+                "{datetime_string}"
+            );
+        }
+
+        let time = ExcelDateTime::parse_from_str("12:30:45+02:00").unwrap();
+        let expected = ExcelDateTime::parse_from_str("12:30:45").unwrap();
+        assert_eq!(expected.to_excel(), time.to_excel());
+    }
+
+    #[test]
     fn dates_from_str() {
         // Test date only.
         let dates = vec![

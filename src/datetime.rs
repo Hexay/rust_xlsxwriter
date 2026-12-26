@@ -287,7 +287,10 @@ impl ExcelDateTime {
     ///
     #[allow(clippy::get_first)]
     pub fn parse_from_str(datetime: &str) -> Result<ExcelDateTime, XlsxError> {
-        let date_parts: Vec<&str> = datetime.trim().split(&['-', 'T', 'Z', ' ', ':']).collect();
+        let date_parts: Vec<&str> = datetime
+            .trim()
+            .split(&['-', '+', 'T', 'Z', ' ', ':'])
+            .collect();
 
         // Match date and optional time.
         if datetime.contains('-') {
